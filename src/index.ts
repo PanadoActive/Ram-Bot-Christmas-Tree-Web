@@ -23,7 +23,33 @@ const app = new App({
     app.logger.info('Your Slack bot is running!');
 })();
 
-// This will match any message that contains Gugugaga or gugugaga
+// This will match any message that contains XD
+app.message('XD', async ({ message, say }) => {
+  // Handle only newly posted messages here
+  if (
+    message.subtype === undefined ||
+    message.subtype === 'bot_message' ||
+    message.subtype === 'file_share' ||
+    message.subtype === 'thread_broadcast'
+  ) {
+    await say(`Lol 😏, you're hilarious 🫩, <@${message.user}>`);
+  }
+});
+
+// This will match any message that contains Service pls
+app.message('Service pls', async ({ message, say }) => {
+  // Handle only newly posted messages here
+  if (
+    message.subtype === undefined ||
+    message.subtype === 'bot_message' ||
+    message.subtype === 'file_share' ||
+    message.subtype === 'thread_broadcast'
+  ) {
+    await say(`Hello, <@${message.user}>, what kind of service do you need? Try out /ramhelp to check out what I'm capable off. 😘`);
+  }
+});
+
+// This will match any message that contains Gugugaga
 app.message('Gugugaga', async ({ message, say }) => {
   // Handle only newly posted messages here
   if (
@@ -36,7 +62,7 @@ app.message('Gugugaga', async ({ message, say }) => {
   }
 });
 
-// This will match any message that contains Gugugaga or gugugaga
+// This will match any message that contains Ram-sama
 app.message('Ram-sama', async ({ message, say }) => {
   // Handle only newly posted messages here
   if (
@@ -70,7 +96,7 @@ app.command('/echo', async ({ command, ack, respond }) => {
   await respond(`${command.text}`);
 });
 
-// The rem command simply echoes on command
+// The ram command simply echoes on command
 app.command('/ram', async ({ command, ack, respond }) => {
     const text = command.text.trim().toLowerCase();
   // Acknowledge command request
@@ -118,7 +144,18 @@ app.command('/ramhelp', async ({ command, ack, respond }) => {
   // Acknowledge command request
     await ack();
         if (command.text === '') {
-            await respond('Hello 🫪, how may I assist you today? Try /ram ping, /ram punch, /ram hug, /ram kiss, /ram kabedon, /ramchristmas, /ram I love you, /ramhalloween, /ramtree with ram-sama! 🫶');
+            await respond('Hello 🫪, how may I assist you today? Try /ram ping, /ram punch, /ram hug, /ram kiss, /ram kabedon, /ramchristmas, /ram i love you, /ramhalloween, /ramtree, /ramchristmastree, /subaru with ram-sama! 🫶');
+        } else {
+            await respond('Error 💀 Just type /ramhelp with nothing after it');
+        }
+});
+
+app.command('/subaru', async ({ command, ack, respond }) => {
+    const text = command.text.trim().toLowerCase();
+  // Acknowledge command request
+    await ack();
+        if (command.text === '') {
+            await respond('Subaru: "I have no strength, but I want it all. I have no knowledge, but all I do is dream. Theres nothing I can do, but I struggle in vain"');
         } else {
             await respond('Error 💀 Just type /ramhelp with nothing after it');
         }
