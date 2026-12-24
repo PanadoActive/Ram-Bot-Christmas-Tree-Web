@@ -156,7 +156,7 @@ app.command('/ramchristmastree', async ({ command, ack, respond }) => {
   if (text === '') {
     await respond({
       response_type: 'in_channel',
-      text: `Hi, everyone~ 😘😘 Merry Christmas! 🎄🎄🎄 Check out this website that I made which lets everyone hang Christmas Gift Ornament on the tree! URL: 🫶 Love, <@${command.user_id}> 🎅🎅🎅`,
+      text: `Hi, everyone~ 😘😘 Merry Christmas! 🎄🎄🎄 Check out this website that I made which lets everyone hang Christmas Gift Ornament on the tree! URL: https://panadoactive.github.io/Christmas-Tree/ 🫶 Love, <@${command.user_id}> 🎅🎅🎅`,
     });
   } else {
         await respond('Error 💀 Just type /ramchristmastree with nothing after it.');
@@ -175,6 +175,18 @@ app.command('/ramtree', async ({ command, ack, respond }) => {
     return;
   }
 
-  console.log(message);
-  await respond('Got your message! 🎄');
+ const gift = {
+  name: command.user_name,  // the Slack username: command.user_name
+  message: message,  // what they typed
+  picture: "gift1.png",  // "gift1.png", "gift2.png" or "gift3.png"
+  x: 30 + Math.random() * 40,  // left to right, in %
+  y: 35 + Math.random() * 45,  // top to bottom, in %
+ };
+
+ const res = await fetch(
+  "https://christmas-tree-2ba0f-default-rtdb.asia-southeast1.firebasedatabase.app/gifts.json",
+  { method: "POST", body: JSON.stringify(gift) }
+ );
+
+ await respond(res.ok ? "Your gift is on the tree! 🎄" : "Couldn't hang your gift 😏")
 });
