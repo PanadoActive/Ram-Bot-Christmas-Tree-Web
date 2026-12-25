@@ -25,10 +25,10 @@ const app = new App({
 
 // This will match any message that contains XD
 app.message('XD', async ({ message, say }) => {
+  if ("bot_id" in message) return;
   // Handle only newly posted messages here
   if (
     message.subtype === undefined ||
-    message.subtype === 'bot_message' ||
     message.subtype === 'file_share' ||
     message.subtype === 'thread_broadcast'
   ) {
@@ -38,10 +38,10 @@ app.message('XD', async ({ message, say }) => {
 
 // This will match any message that contains Service pls
 app.message('Service pls', async ({ message, say }) => {
+  if ("bot_id" in message) return;
   // Handle only newly posted messages here
   if (
     message.subtype === undefined ||
-    message.subtype === 'bot_message' ||
     message.subtype === 'file_share' ||
     message.subtype === 'thread_broadcast'
   ) {
@@ -51,10 +51,10 @@ app.message('Service pls', async ({ message, say }) => {
 
 // This will match any message that contains Gugugaga
 app.message('Gugugaga', async ({ message, say }) => {
+  if ("bot_id" in message) return;
   // Handle only newly posted messages here
   if (
     message.subtype === undefined ||
-    message.subtype === 'bot_message' ||
     message.subtype === 'file_share' ||
     message.subtype === 'thread_broadcast'
   ) {
@@ -64,10 +64,10 @@ app.message('Gugugaga', async ({ message, say }) => {
 
 // This will match any message that contains Ram-sama
 app.message('Ram-sama', async ({ message, say }) => {
+  if ("bot_id" in message) return;
   // Handle only newly posted messages here
   if (
     message.subtype === undefined ||
-    message.subtype === 'bot_message' ||
     message.subtype === 'file_share' ||
     message.subtype === 'thread_broadcast'
   ) {
@@ -75,12 +75,11 @@ app.message('Ram-sama', async ({ message, say }) => {
   }
 });
 
-app.message(/^(sup|hello|hi|Sup|Hello|Hi|Whatsup|whatsup).*/, async ({ context, say, message }) => {
+app.message(/^(sup|hello|hi|whatsup)*$/i, async ({ context, say, message }) => {
   // RegExp matches are inside of context.matches
-  const greeting = context.matches[0];
   if ("bot_id" in message) return;
 
-  await say(`${greeting}, how are you, moron 😎.`)
+  await say(`${context.matches[1]}, how are you, moron 😎.`)
 });
 
 app.command("/your-command", async ({ ack, respond }) => {
